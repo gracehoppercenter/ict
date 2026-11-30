@@ -300,7 +300,7 @@ Put the project in your repo in a new directory called `projects/zen_garden`:
 - `projects/zen_garden/style.css` ([DUCK](https://duck.apscs.org/file_list?path=projects/zen_garden/style.css))
 - `projects/zen_garden/images/`
 
-This project is due at **8AM on Thursday, December 3**.
+This project is due at **8AM on Wednesday, December 9**.
 
 ## Grading
 
