@@ -39,20 +39,116 @@ collective bargaining. <span style="color: red;">I will be here from 9 am to
 12 noon this Saturday and next to help those of you who want time to prepare
 for the PCEP certification.</span>
 </p>
+<p>
+  Hey, Chris here. I'm taking the reins from Jeff this week. I have a project
+  in mind that I hope will be both fun and educational. I'm excited to see how it goes!
+</p>
+
+<p>
+For the next few classes we will build a game together as a class, using
+everything we've learned about classes, objects, and inheritance.
+Our inspiration is
+<a href="https://en.wikipedia.org/wiki/Rogue_(video_game)">Rogue</a>. As a class, we'll
+build a rogue-like game that involves monster battles. I'm thinking that the 
+interface will look something like this:
+</p>
+
+<pre style="border: 1px black solid;">
+   O  
+  /|\  Hero                <(.)__   Small Duck
+  / \  HP 18/20              (___/  HP  7/10
+------------------------------------------------
+The Small Duck pecks your feet! HP -1.
+</pre>
 
 <!--
 <section>
-<h2>Thursday, December 3rd</h2>
+<h2>Class 4: Tournament (date TBD)</h2>
 
 <h3>Classwork</h3>
 <div>
 <p>
+Battle day! We'll run the finished game with every monster that has been
+merged into <code>main</code>. Each pair will:
+</p>
+<ul>
+<li>Show off your monster's art and animation.</li>
+<li>Walk us through your <code>special()</code> and
+<code>choose_action()</code> code and explain how they work, line by
+line.</li>
+<li>Tell us how you used your stat budget, and whether you'd change it now
+that you've seen your monster in a real fight.</li>
+</ul>
+<p>
+If we have time, we'll look at a curses version of the game that shows the
+hero on the left, the monster on the right, and the battle messages at the
+bottom, with every monster animating through its <code>frames</code>. Notice
+that we won't have to change <em>any</em> monster code to switch from text to
+curses. That's the payoff of the contract.
+</p>
+</div>
+</section>
+
+
+<section>
+<h2>Class 3: Building the Engine (date TBD)</h2>
+
+<h3>Classwork</h3>
+<div>
+<p>
+Now that the monsters are arriving, we need a game for them to live in. The
+engine is small, and we'll split it up. Each group gets one file on its own
+branch:
+</p>
+<ul>
+<li><code>hero.py</code>: a <code>Hero</code> class. It's also a subclass of
+<code>Creature</code>, so the hero and the monsters share
+<code>take_damage()</code> and <code>is_alive()</code>.</li>
+<li><code>encounter.py</code>: <code>random_monster()</code>. It finds every
+monster class with <code>Monster.__subclasses__()</code> and creates one at
+random. Notice that this means nobody has to keep a list of monsters up to
+date.</li>
+<li><code>battle.py</code>: the battle loop. It alternates hero and monster
+turns, using <em>only</em> the methods in the contract, until one side
+falls.</li>
+<li><code>game.py</code>: the text front end. It asks for input, prints the
+messages and art, and runs a series of encounters.</li>
+</ul>
+<p>
+As you work, think about this: <code>battle.py</code> calls
+<code>monster.choose_action(hero)</code> without knowing whether the monster
+is a Sockgoblin or a Dragon. How does Python know which
+<code>choose_action</code> to run?
 </p>
 </div>
 
 <h3>Homework</h3>
 <div>
 <p>
+Finish your engine piece and open a PR. If your monster PR still has changes
+requested, fix those first.
+</p>
+</div>
+</section>
+
+<section>
+<h2>Class 2: Building Monsters (date TBD)</h2>
+
+<h3>Classwork</h3>
+<div>
+<p>
+Work time! Use the <code>DummyHero</code> and the small battle harness in the
+repo (<code>python3 harness.py Sockgoblin</code>) to fight your monster as
+soon as it has a first version. Play with it and balance it: is it too easy?
+Too hard? Does the special happen too often?
+</p>
+</div>
+
+<h3>Homework</h3>
+<div>
+<p>
+Finish your monster, make sure <code>test_contract.py</code> passes, and
+open your PR by the start of next class.
 </p>
 </div>
 </section>
@@ -61,11 +157,79 @@ for the PCEP certification.</span>
 <section>
 <h2>Tuesday, December 1st</h2>
 
-<h3>Classwork / Homework</h3>
+<h3>Classwork</h3>
 <div>
 <p>
-Chris has plans for today. He didn't tell me what they are, but I think it has
-something to do with monsters and dragons.
+We'll start with a quick look at
+<a href="https://en.wikipedia.org/wiki/Rogue_(video_game)">Rogue</a>, and 
+Chris will spend some time talking about what makes that game so special.
+Then we'll come up with a name for our game.
+</p>
+
+<p>
+We'll work as a class
+to define what a monster is, and then we'll code that as an interface
+that all monsters must inherit. This is exactly what object-oriented programming 
+is for!
+</p>
+
+<h3>Our Repository and Workflow</h3>
+<p>
+All of our code lives in one shared repository, which 
+I've set up here:
+<a href="https://codeberg.org/GHC_Students/Roguelike_Game">codeberg.org/GHC_Students/Roguelike_Game</a>.
+
+We'll work like a real software team
+using a git branch workflow that we'll use a ton later in the year. Chris
+will spend some time introducing that workflow and making sure 
+everyone is comfortable with it. In case you want a reference
+for the git branch commands we'll discuss, check out 
+<a href="https://ict.gctaa.net/f25/resources/cheat_sheet_slides.html">Our CLI Cheat Sheet</a>
+</p>
+
+<p>
+After that, your assignment will be to make your own monster.
+
+    You should create a new branch with a reasonable name, and in that branch a 
+    new file called 
+<code>monsters/{your_monster}.py</code>, and change only that file. If you think
+something in the shared code needs to change, bring it up in class instead of
+changing it in your branch.
+</p>
+
+<p>Test your monster:</p>
+  <ul>
+    <li>Run <code>python3 game_animation.py</code>. Your monster should automatically
+      show up in the menu, and you should be able to verify that your animation looks
+      the way you want</li>
+    <li>To run your doctests, run this from the top-level directory: <code>python3 -m monsters.small_duck</code>
+      (replace with your monster's filename). We have to do it this way because of
+      the way I've set up the monsters package.</li>
+    </ul>
+
+
+<h3>The Rules</h3>
+<ul>
+<li><b>Return strings, never print.</b> Your methods return messages, and the
+game will take care of showing them. This will be important as we 
+start to combine this into the full game over the next few classes</li>
+<li><b>Art:</b> every frame is at most 12 characters wide and 6 lines tall,
+and you need at least 2 frames.</li>
+<li><b>Doctests first.</b> Your first commit should be doctests describing
+your monster's behavior, just like our last project.</li>
+
+</ul>
+
+
+</div>
+
+<h3>Homework</h3>
+<div>
+<p>
+Clone the repo, make your branch, and commit your doctests: a
+<code>monsters/your_monster.py</code> file with your class, its docstring
+tests, and implement all of the required monster methods. Push your branch. 
+Don't open your PR yet - we'll do that part in class on Thursday.
 </p>
 </div>
 </section>
