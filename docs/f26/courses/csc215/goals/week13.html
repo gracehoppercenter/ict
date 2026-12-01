@@ -93,6 +93,119 @@ alt="Grandma and Grandpa with Osvaldito" style="width: 25%; padding-left: 3vw;">
 </p>
 </div>
 
+<h3>Hints for the CP/M Port</h3>
+<div>
+<p>
+Chris here - I finally spent some time sitting down to get mentally caught up 
+on the Z80 assignments, so I should be more help today. Here are a few things 
+that helped me that I didn't notice
+written down anywhere else.
+
+<strong>Running Programs in the Z80 Sim</strong>
+I know Jeff went over this in class, but I had to re-figure it out. Start with
+the CALC.ASM in the same <code>~/Downloads/altairZ80</code> folder, then launch
+<code>./altairZ80 cpm2</code> and run this at the command prompt:
+</p>
+<pre>
+A&gt;I:                (switch to drive I, the empty hard disk for your work)
+I&gt;A:R CALC.ASM      (read/copy CALC.ASM from your computer onto drive I)
+I&gt;A:ASM CALC        (assemble it: makes CALC.PRN and CALC.HEX)
+I&gt;A:LOAD CALC       (turn CALC.HEX into the runnable CALC.COM)
+I&gt;CALC              (run it)
+</pre>
+<ul>
+<li>
+All of the A: and I: is because the utilities R, ASM, LOAD are on the 
+A drive, but our working space is on I.
+</li><li>
+<code>R</code> (READ) copies a file in from the folder you started the
+simulator in. It is a copy, not a link, so after you edit your file you need
+to <code>ERA CALC.ASM</code> and run <code>A:R CALC.ASM</code> again.
+</li><li>
+<strong>Read the ASM output before you run anything!</strong> A clean assembly
+prints only an address, the <code>USE FACTOR</code>, and <code>END OF
+ASSEMBLY</code>. Any line with a letter in the left column (<code>E</code>,
+<code>S</code>, <code>P</code>, ...) is an error, but ASM and LOAD will still
+happily build a broken <code>.COM</code> file. <code>TYPE CALC.PRN</code>
+shows your listing with the addresses and machine code.
+</li><li>
+<strong>Use all uppercase file names and CRLF line endings.</strong> If ASM
+reports an end address of <code>0000</code>, your file has Linux/Mac (LF) line
+endings, and ASM read the whole file as one long comment. In VS Code click
+<code>LF</code> in the bottom-right status bar and change it to
+<code>CRLF</code>, or run <code>sed -i 's/\r*$/\r/' CALC.ASM</code>.
+</li>
+</ul>
+
+<p>
+<strong>Hints for the postfix calculator project.</strong>
+The guts of the calculator we already have still work. There are just a
+few things we need to change to get it to run on the Z80.
+</p>
+<ol>
+<li>
+<strong>Start at <code>0100H</code>.</strong> CP/M loads every
+<code>.COM</code> program at <code>0100H</code>, and we aren't
+allowed to change anything below that. so add <code>ORG
+0100H</code> before your first instruction.
+</li><li>
+<strong>Delete the dead code in <code>REPEAT</code>.</strong> These two
+lines are left over from an early version of the input code, :
+<pre>
+        LXI     H, 05F0H
+        SHLD    0200H
+</pre>
+They don't do anything and now collide with our program that starts at 0100H, so it's safe to delete them.
+</li><li>
+<strong>Replace <code>IN</code>/<code>OUT</code> with BDOS function calls</strong> 
+Put the function number in <code>C</code> and the argument
+in <code>E</code> (one byte) or <code>DE</code> (an address), then
+<code>CALL 0005H</code>. Use function 1 (console input, key comes back in
+<code>A</code>) and function 2 (console output, character in
+<code>E</code>). The catch is that <em>the BDOS does not preserve registers when
+we call it</em>, so our handlers need to save any register our program still
+needs after the call:
+<ul>
+<li>
+<code>GETCH</code> needs to protect <code>HL</code>, which holds the number
+being typed.
+</li><li>
+<code>OUTA</code> needs to protect <code>HL</code> (<code>PROMP</code>'s
+pointer into the prompt string) and <code>D</code> (<code>PRINT16</code>'s
+leading-zero flag; lose it and <code>105</code> can print as
+<code>15</code>).
+</li>
+</ul>
+<pre>
+GETCH:  PUSH    H               ; read one key into A
+        MVI     C, 01H          ; BDOS function 1: console input
+        CALL    0005H
+        POP     H
+        RET
+
+OUTA:   PUSH    D               ; print the character in A
+        PUSH    H
+        MOV     E, A            ; function 2 wants the character in E
+        MVI     C, 02H          ; BDOS function 2: console output
+        CALL    0005H
+        POP     H               ; pop in the reverse order of the pushes
+        POP     D
+        RET
+</pre>
+Function 1 echoes the key for you, so remove the <code>OUT DATA</code> echo
+from the input loop.
+</li><li>
+<strong>Remove underscores from labels.</strong> CP/M's ASM does not
+allow <code>_</code> in names. <code>OUT_PLACE</code> becomes
+<code>OUTPLC</code> 
+</li><li>
+<strong>Handle CTRL+C.</strong> Our program loops forever, so check
+for <code>Ctrl+C</code> (<code>03H</code>) in our input loop and
+<code>JMP 0000H</code> to return to the CP/M prompt.
+</li>
+</ol>
+</div>
+
 <h3>Homework / Evaluation</h3>
 <div>
 <p>
