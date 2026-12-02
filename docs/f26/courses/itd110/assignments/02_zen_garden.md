@@ -275,6 +275,12 @@ pseudo-elements. They let you add a decorative box to any element without
 adding a `div` to the HTML. We haven't covered them in class, so if you use
 them, add a comment that explains how they work.
 
+## Optional Extension: Animation
+
+In [Session 29](../goals/session.php?num=29), we learned how to use
+`@keyframes` to animate elements. Adding an animation to your Zen Garden is
+optional, but it's a fun way to bring your design concept to life. If animation fits into your design, try adding some. Just avoid rapid flashing.
+
 ## Process Requirements
 
 - Like our recipe project, your commit history is **part of the project**. Commit
