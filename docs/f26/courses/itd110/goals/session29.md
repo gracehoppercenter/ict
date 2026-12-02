@@ -128,6 +128,7 @@ Here are a list of topics that are fair game for the test.
 - Units: `px`, `rem`, `%`, `vw`, and `vh`, and when to use each
 - Typography:
     - Fonts vs. typefaces
+    - Monospace
     - Serifs, x-height, ascenders/descenders, and kerning
     - Web-safe fonts and font stacks (why you always need a fallback)
     - `text-align` and `text-transform`
