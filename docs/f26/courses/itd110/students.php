@@ -43,11 +43,10 @@ Illustration by Martina Scapola, used under CC BY-SA 4.0.</figcaption>
   <tr>
    <td>Teme</td>
    <td><a href="https://teme12332.github.io/">
-   https://teme12332.github.io/"></a></td>
+   https://teme12332.github.io</a></td>
    <td><a href="https://github.com/Teme12332/Teme12332.github.io">repo</td>
   </tr>
 </table>
-
 </div>
 
 <footer>
