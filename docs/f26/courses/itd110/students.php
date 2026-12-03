@@ -40,7 +40,13 @@ Illustration by Martina Scapola, used under CC BY-SA 4.0.</figcaption>
 <h2>5A</h2>
 <table>
   <tr><th>Student</th><th>Website</th><th>Repo</th></tr>
-  </table>
+  <tr>
+   <td>Teme</td>
+   <td><a href="https://teme12332.github.io/">
+   https://teme12332.github.io/"></a></td>
+   <td><a href="https://github.com/Teme12332/Teme12332.github.io">repo</td>
+  </tr>
+</table>
 
 </div>
 
