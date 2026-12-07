@@ -96,44 +96,5 @@ what has the weather been like on every Thanksgiving since 2000?
 -->
 ## Homework
 
-### Pandas Getting Started Tutorials
-
-Work through the official
-[Pandas Getting Started tutorials](https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html).
-
-
-- **Before next class:** tutorials 1-4
-    1. What kind of data does pandas handle?
-    2. How do I read and write tabular data?
-    3. How do I select a subset of a DataFrame?
-    4. How do I create plots in pandas?
-
-#### Getting the data files
-
-The tutorials load data from a local folder, like `pd.read_csv("data/titanic.csv")`.
-You don't have that folder, so read the files straight from the Pandas GitHub
-repository instead.
-
-For the Titanic data:
-
-```python
-titanic = pd.read_csv("https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/data/titanic.csv")
-```
-
-For the NO<sub>2</sub> air quality data, they used some extra prameters we want to keep. Here's the version that reads from Github:
-
-```python
-air_quality = pd.read_csv(
-    "https://raw.githubusercontent.com/pandas-dev/pandas/main/doc/data/air_quality_no2.csv",
-    index_col=0,
-    parse_dates=True,
-)
-```
-
-#### What to submit
-
-- Put all of your work in a notebook called `pandas_tutorial.ipynb`, with a Markdown
-  heading for each tutorial.
-- At the end of each tutorial, add a Markdown cell with 2-3 sentences about what was
-  new or surprising to you, and how it compares to doing the same thing in Excel or with plain python.
-- Commit your notebook to your GitHub repo. This counts as a classwork/homework grade.
+No homework this time. Our presentations took most of class, so we'll work through the
+Pandas tutorials together in class next time. See [Session 30](./session.html?num=30).
