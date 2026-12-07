@@ -30,136 +30,100 @@ CSC 221 Weekly Assignments: Week 14</h1>
 <hr>
 
 <main>
-<time datetime="2025-12-01">Week of Monday, December 1, 2025</time>
+<time datetime="2026-12-07">Week of Monday, December 7, 2026</time>
 
 <h2>Overview</h2>
 <p>
-This week we begin our study of
-<a href="https://en.wikipedia.org/wiki/Web_application">web application</a>
-development with
-<a href="https://en.wikipedia.org/wiki/Django_(web_framework)">Django</a>.
+This week we finish getting everyone's monsters into <code>main</code>, then
+start turning our collection of monsters into a game you can actually play.
 </p>
 
 <section>
-<h2>Friday, December 5th</h2>
-
-<h3>Homework</h3>
-<div>
-<p>
-Chris is out today, and we have a 2-hour delay, so we'll make our best effort
-to follow through on his plans for today.
-</p><p>
-During today's class, you will be work on the <i>Sockets For Two-Way Chat</i>
-activity in
-<a href="https://www.openbookproject.net/books/bpp4awd/exercises/ch10/ch10s00.html">
-Chapter 10 Exercise Set 0: Chapter Review</a>. You will need to pair up for
-this activity, since as the saying goes, <q>It takes two to tango.</q> :-)
-</p>
-</div>
-
-<h3>Homework</h3>
-<div>
-<p>
-Watch the first two videos from
-<a href="https://www.dj4e.com/lessons/dj4e_basic_sql">Lesson 6: Basic SQL</a>:
-</p><ul>
-<li>How Databases Work</li>
-<li>Introduction to Structured Query Language (SQL)</li>
-</ul><p>
-Be sure to take notes in your git repos and come to class next Tuesday ready
-for a <i>keep me honest</i> quiz on the material.
-</p>
-</div>
-</section>
-
-<section>
-<h2>Wednesday, December 3rd</h2>
+<h2>Monday, December 7th</h2>
 
 <h3>Classwork</h3>
 <div>
 <p>
-We'll start class with the promised <q>integrity check</q> mini-quiz on the
-videos you watched for homework. Then we'll have a brief discussion of what a
-<a href="https://en.wikipedia.org/wiki/Flipped_classroom">flipped classroom</a>
-is and the role we hope our short quizzes at the beginning of class periods
-will play in that learning environment, and <i>why it is so important for you
-to do your homework.</i>
-</p><p>
-We will then experiment with a few of the examples presented in the lectures.
+Our goal for today is to review each other's pull requests and get every
+monster merged into <code>main</code>.
 </p>
-<ol>
-<li>You'll see a demo of the <code>telnet [host] 80</code> process sending the
-<code>GET [host] HTTP/1.0</code> command.
-</li><li>
-Using
-<a href="https://gitlab.com/gracehoppercenter/csc221/-/blob/main/DJ4E/Lesson2">
-these slightly modified versions</a> of simplest browser and simplest web
-server, we will experiment with them on our own machines in class.
-</li>
-</ol>
-</div>
 
-</section>
-
-<section>
-<h2>Monday, December 1st</h2>
-
-<h3>Classwork</h3>
-<div>
+<h3>1. Review the bigger art PR</h3>
 <p>
-During class today we will setup a local Django installation using these
-<a href="https://gitlab.com/gracehoppercenter/csc221/-/blob/main/DJ4E/GettingStarted.md">Setting
-Up Your Local Workstation for Django Development</a> instructions. I will
-explain what each of these steps do as we do them together.
+At the end of last class, you asked for more room for your monster art.
+I opened 
+<a href="https://codeberg.org/GHC_Students/Roguelike_Game/pulls/13">a PR for that change here</a>. 
+We'll review it together, the same way we reviewed the
+<code>tools</code> PR on Thursday. Once it's merged, bring your branch up to
+date again:
 </p>
+<pre>
+git checkout your_branch_name
+git fetch
+git merge origin/main
+python3 test_contract.py
+</pre>
+<p>
+Then you might take this chance to update your art.
+</p>
+
+<h3>2. Review two classmates' monsters</h3>
+<p>
+Find <b>two</b> partners. Each of you reviews the other two people's pull
+requests, so every PR gets two reviewers. Commit your own work first, then
+switch to a partner's branch:
+</p>
+<pre>
+git fetch
+git checkout their_branch_name
+python3 test_contract.py
+python3 test_battle.py TheirMonster
+</pre>
+<p>
+Work through <code>REVIEWING.md</code> together. Run the battle at least
+three times so you see both kinds of attack. The most important question:
+<b>does the battle log make sense?</b> Cover the lines in
+<code>[square brackets]</code> with your hand. The lines that start with
+<code>&gt;</code> are all the player will see. Can you still tell who did
+what, and how much damage it did?
+</p>
+<p>
+Leave at least one comment on each pull request you review. When
+everything on the checklist is done, approve it.
+</p>
+
+<h3>3. Fix and merge</h3>
+<p>
+Fix what your reviewers found, then commit and push. When your pull request
+has been approved by <b>both</b> of your reviewers, merge it yourself.
+</p>
+<p>
+If your pull request was already merged last week with only one approval,
+you're not done yet: find a second reviewer, have them work through
+<code>REVIEWING.md</code> on your monster, and get their approval on your
+merged PR. If they find problems, fix them on your branch and open a new
+pull request.
+</p>
+
+<h3>4. See everyone's monsters</h3>
+<pre>
+git checkout main
+git pull
+python3 game_animation.py
+</pre>
 </div>
 
 <h3>Homework</h3>
 <div>
 <p>
-Complete the first 6 videos in <i>Lesson 14: How Dynamic Web Content Works</i>
-from <a href="https://www.dj4e.com/">Django for Everybody</a>.
-</p><p>
-By <q>complete</q> we mean:
-</p>
-<ol>
-<li>
-Watch the first six video lectures:
-  <ol type="i">
-    <li>The 'Big Picture' of a Django Application</li>
-    <li>Web Applications and the Request/Response Cycle</li>
-    <li>Using Sockets to Make Network Connections in Python</li>
-    <li>Exploring the HyperText Transfer Protocol</li>
-    <li>Building a Simple Web Browser in Python</li>
-    <li>Building a Simple Web Server in Python</li>
-  </ol>
-</li><li>
-Take notes!</li>
-</ol>
-<p>
-Put your notes in a Markdown file named <code>DynamicWebContent.md</code> in
-your git repo.
-</p><p>
-As you watch the lectures, be sure to take notes on:
-</p>
-<ul>
-<li>the HTTP request/response cycle</li>
-<li>what a <b>socket</b> is</li>
-<li>the RFC process and the <q>democracy</q> of the web</li>
-<li>the parts of a <b>Uniform Resource Locator</b> (URL)</li>
-<li>the most common TCP port numbers</li>
-</ul>
-</div>
-
-<h3>Evaluation</h3>
-<div>
-<p>
-You will have a <i>very</i> short quiz on the homework material when you
-arrive in class on Wednesday. This quiz and your notes will be weighted equally
-in determining your grade.
+If your pull request isn't merged yet, finish your fixes and get your two
+approvals before next class. On Wednesday we'll start building the game
+code that turns our monsters into a playable game.
 </p>
 </div>
 </section>
+</main>
+
 </main>
 
 <footer class="desktop">

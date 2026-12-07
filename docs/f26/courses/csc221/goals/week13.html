@@ -138,7 +138,7 @@ requested, fix those first.
 <div>
 <p>
 Work time! Use the <code>DummyHero</code> and the small battle harness in the
-repo (<code>python3 harness.py Sockgoblin</code>) to fight your monster as
+repo (<code>python3 test_battle.py Sockgoblin</code>) to fight your monster as
 soon as it has a first version. Play with it and balance it: is it too easy?
 Too hard? Does the special happen too often?
 </p>
@@ -160,8 +160,9 @@ open your PR by the start of next class.
 <h3>Classwork</h3>
 <div>
 <p>
-Our goal for today is to merge all of our branches together so that 
-we can play a game with all of our monsters.
+Our goal for today is to open PRs so that 
+we can get one step closer to having all of our monsters in
+the same game.
 </p>
 
 <h3>1. Review my PR</h3>
@@ -219,50 +220,15 @@ open a pull request from your branch into <code>main</code>. Give it a title
 like "Add the Sock Goblin". Check the "Files changed" tab: it should show
 exactly one file, your monster.
 </p>
-
-<h3>4. Review your partner's monster</h3>
-<p>
-Commit your own work first, then switch to your partner's branch:
-</p>
-<pre>
-git fetch
-git checkout their_branch_name
-python3 test_contract.py
-python3 harness.py TheirMonster
-</pre>
-<p>
-Work through <code>REVIEWING.md</code> together. Run the harness at least
-three times so you see both kinds of attack. The most important question:
-<b>does the battle log make sense?</b> Cover the lines in
-<code>[square brackets]</code> with your hand. The lines that start with
-<code>&gt;</code> are all the player will see. Can you still tell who did
-what, and how much damage it did?
-</p>
-<p>
-Leave at least one comment on your partner's pull request.
-</p>
-
-<h3>5. Fix and merge</h3>
-<p>
-Fix what your reviewer found, then commit and push. Your pull request
-updates by itself. When everything on the checklist is done, your
-<b>reviewer</b> approves the pull request and merges it. Don't merge your own.
-</p>
-
-<h3>6. See everyone's monsters</h3>
-<pre>
-git checkout main
-git pull
-python3 game_animation.py
-</pre>
 </div>
 
 <h3>Homework</h3>
 <div>
 <p>
-If your pull request isn't merged yet, finish your fixes and get your
-reviewer to merge it before next class. Then check out a few other monsters 
-written by your classmates.
+We moved a little slower than planned, so finish steps 1&ndash;3 before next
+class: merge the new <code>main</code> into your branch, get
+<code>test_contract.py</code> passing, and open your pull request. We'll
+start reviewing on Monday.
 </p>
 </div>
 </section>
