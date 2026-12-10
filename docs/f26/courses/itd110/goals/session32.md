@@ -2,49 +2,48 @@
 
 By the end of this lesson, you should:
 
-- Understand the role of video and iframes in websites
-- Be able to describe the difference between lossy/lossless compression
-- Be able to use image maps on your website
+- Understand how the binary number system works
+- Be able to convert binary to decimal and vice versa
 
 ## What We'll Do In Class
 
-### Reading Quiz
-
-We'll start with a reading quiz!
-
 ### Upcoming Schedule
 
-We have a test on Friday. On Wednesday, we'll do a review game and work on
-cheat sheets. I've decided not to give a project for this unit. We'll include 
-content from this unit in our end-of-semester project that we'll do when we return
-from winter break.
+Including today, there are only five classes between now and the end of 2026. We're going to spend this time learning about how text and images
+are represented in computers. This is a topic I really enjoy and I have some
+fun activities lined up to help us learn.
 
-### iFrames and Video
+### Code Narrative
 
-We'll quickly discuss iFrames and videos. I recommend that you practice by adding both to your website, but I won't make this a graded classwork assignment.
+This is the same process as we did last time. 
 
-Just like with images - it's important that you respect copyright on any videos
-you insert into your site. A good place to search for free videos is [Pixabay Videos](https://pixabay.com/videos/).
+As we've discussed in class, being able to explain your code is probably more 
+important than the code itself. To emphasize this importance, we'll do an 
+exercise that i'm calling the 'Code Narrative'. I've printed out all of the
+code that you wrote for the recipes project, and you'll need to answer some 
+questions about how the project works.
 
-### Codecs and Compression
+Some of you did not submit completed work. For this exercise, you're welcome 
+to write new code on your paper and use that to answer the questions.
 
-We'll have a short discussion about **codecs**, and why there are many different
-types of compression. We'll categorize compression into two types:
-- Lossless (we'll play with [this simulator](https://studio.code.org/s/text-compression/lessons/1/levels/2) to understand how lossless compression works)
-- Lossy
+### Binary
 
-### Activity - Image Map
+Next, we'll dive into the [binary number system](https://en.wikipedia.org/wiki/Binary_number). We'll construct a "Flippy-Do" - a simple tool that you can use for converting binary to decimal. 
 
-Today's classwork is about image maps. My favorite use of them is for easter eggs. I've added one to my class website here: [https://cjonesexample.github.io/](https://cjonesexample.github.io/) - try clicking on the cat's nose.
+Here are some relevant resources for this section:
+- [Flippy-Do](https://csunplugged.org/en/topics/binary-numbers/unit-plan/making-a-flippy-do/)
+- [Binary Game](https://learningcontent.cisco.com/games/binary/index.html)
 
-Start by reviewing [the Edube page here](https://edube.org/learn/web-dev-ess-html/image-maps-1?action=page#understanding-image-maps), then check out [the w3schools page](https://www.w3schools.com/htmL/html_images_imagemap.asp), which has a lot of good examples. Then add your own fun easter egg to your own website. Choose any picture on your homepage and add an image map with a link that directs somewhere fun.
-
-Note that this does not work with responsive images (ie any image that has the `srcset` and `sizes` attributes). If you select an image that uses those attributes, you'll need to remove them for this assignment.
 
 ## Homework
 
-Just one page for reading today: [HTML Entities and Emoji](https://edube.org/learn/web-dev-ess-html/html-entities-and-emojis-1?action=page#popular-emojis). We won't have a reading quiz next time, but this page is fair game for the unit test.
+### Binary Practice
 
-Other than that, start reviewing for Friday's Test!
+Continue practicing binary-to-decimal conversions using the Binary Game. Make sure you're comfortable with the conversions - we'll have a quiz on binary to decimal at the beginning of next class. You **will** be allowed to use your flippy-do on the quiz.
 
+### Binary Video
 
+[Here's a nice video](https://www.youtube.com/watch?v=USCBCmwMCDA) that does a
+ good job introducing the binary topics we discussed in class today. So far, 
+ you're only responsible for the content up to about 3:30. The rest of the video
+ is a good preview of the topics we'll cover the next few classes.
