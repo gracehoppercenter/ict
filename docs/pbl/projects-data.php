@@ -130,6 +130,63 @@ $projects = [
     
     
     
+    [
+        'id' => 'sticky_note_art',
+        'title' => 'Sticky Note Pixel Art',
+        'course' => 'DE Web Page Design I',
+        'instructor' => 'Chris Jones',
+        'grades' => '10-12',
+        'driving_question' => '"It\'s all just bits!" How do computers 
+        represent images in binary?',
+        'hero_image' => 'sticky_note_art/img_8301.jpg',
+        'full_writeup' => <<<WRITEUP
+        <p>
+        Before students style a web page with colors like <code>#FFFACD</code>, 
+        they need to understand what a color actually is to a computer. In this 
+        project, web design students learned how images are stored in binary: 
+        an image is a grid of pixels, and each pixel's color is represented by 
+        a number encoded into binary.
+        </p>
+        <br>
+        <p>
+        Then, students made that idea physical. Working in teams of four, 
+        they created giant pixel art on the walls of our new school building 
+        using sticky 
+        notes as pixels. Each team chose a wall, treating its paint as their 
+        <code>background-color</code> and designed their art on grid paper. 
+        Then teams put their art up around the building, and completed a coding
+        assignment where they represented their design in a web page using CSS
+        grid and hexadecimal values to represent their colors.
+        </p>
+        WRITEUP,
+        'quotes' => [
+            'Quote here!' => 'Student 1, 10th Grade'
+        ],
+        'learning_highlights' => [
+            'Students connected binary, color depth, and hexadecimal to the CSS colors they use every day.',
+        ],
+        'gallery' => [
+            ['file' => 'img_8268.jpg', 'caption' => ''],
+            ['file' => 'img_8269.jpg', 'caption' => ''],
+            ['file' => 'img_8271.jpg', 'caption' => ''],
+            ['file' => 'img_8272.jpg', 'caption' => ''],
+            ['file' => 'img_8273.jpg', 'caption' => ''],
+            ['file' => 'img_8284.jpg', 'caption' => ''],
+            ['file' => 'img_8285.jpg', 'caption' => ''],
+            ['file' => 'img_8286.jpg', 'caption' => ''],
+            ['file' => 'img_8287.jpg', 'caption' => ''],
+            ['file' => 'img_8288.jpg', 'caption' => ''],
+            ['file' => 'img_8289.jpg', 'caption' => ''],
+            ['file' => 'img_8290.jpg', 'caption' => ''],
+            ['file' => 'img_8297.jpg', 'caption' => ''],
+            ['file' => 'img_8299.jpg', 'caption' => ''],
+            ['file' => 'img_8300.jpg', 'caption' => ''],
+            ['file' => 'img_8301.jpg', 'caption' => ''],
+            ['file' => 'img_8303.jpg', 'caption' => ''],
+            ['file' => 'img_8304.jpg', 'caption' => ''],
+        ]
+    ],
+    
     //here's an empty template we can copy
     /*
     [
