@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GHC CSC 215 Week 16</title>
+<style>
+@import url(../../../css/goals.css);
+</style>
+<script src="../../../js/init.js"></script>
+<script>
+window.onload = init;
+</script>
+</head>
+<body>
+<header>
+<figure id="logo"><a href="index.html">
+<img src="../../../../images/GraceHopperLogo.png" style="width: 10vw;"
+alt="Grace Hopper Logo"></a>
+<figcaption style="font-size: .3vw; margin-left: .5vw;">
+Illustration by Martina Scapola, used under CC BY-SA 4.0.</figcaption>
+</figure>
+<div class="desktop">
+<h1 style="font-size: 3vw; margin-top: 1.8vw; margin-left: 0;">
+CSC 215 Weekly Assignments: Week 16</h1>
+</div>
+<div class="mobile">
+<h1>CSC 215</h1>
+</div>
+</header>
+<hr>
+
+<main>
+<time datetime="2027-01-04">Week of Monday, January 4, 2027</time>
+
+<h2>Overview</h2>
+<p>
+Happy New Year! By popular demand, we will spend this week learning a bit
+about <a href="https://freedos.org/">FreeDOS</a>, beginning by installing it
+on some of the old laptops in our lab. Remember, the goal is <i>learning</i>,
+not playing games, so we can only do this if you can keep your eye on the
+prize.
+</p>
+
+<!--
+<section>
+<h2>Friday, January 8th</h2>
+
+<h3>Classwork</h3>
+<div>
+<p>
+</p>
+</div>
+
+<h3>Homework / Evaluation</h3>
+<div>
+<p>
+</p>
+</div>
+</section>
+
+<section>
+<h2>Wednesday, January 6th</h2>
+
+<h3>Classwork</h3>
+<div>
+<p>
+</p>
+</div>
+
+<h3>Homework / Evaluation</h3>
+<div>
+<p>
+</p>
+</div>
+</section>
+-->
+
+<section>
+<h2>Monday, January 4th</h2>
+
+<h3>Classwork</h3>
+<div>
+<p>
+You should pair up for this project, so let me know at the beginning of class
+with whom you will be pairing for this. Each pair will get an old laptop on
+which you will:
+</p><ol>
+<li>
+boot the system from a USB drive which has FreeDOS already installed on it.
+</li><li>
+run <code>FDISK</code> to make sure you know which drive number is the internal 
+hard drive.
+</li><li>
+run <code>FDISK /CLEARMBR [#]</code>, replacing [#] with the drive number of
+the internal hard drive.
+</li><li>
+run <code>FDISK</code> again and create a primary DOS partition of 700 mb,
+set the active flag on that partition, and format it.
+</li><li>
+run <code>FORMAT C:</code> to format the partition.
+</li><li>
+run <code>SYS C:</code> to copy <code>KERNEL.SYS</code> and
+<code>COMMAND.COM</code> to the partition to make it bootable.
+</li>
+</ol><p>
+</p><p>
+</p>
+</div>
+
+<h3>Homework / Evaluation</h3>
+<div>
+<p>
+Read <a href="https://www.freedos.org/books/get-started/8-freedos-boot/">How
+FreeDOS boots up</a> to learn some more of the theory behind what we did
+in class today.
+</li><li>
+</p>
+</div>
+</section>
+</main>
+
+<footer class="desktop">
+<hr>
+<a id="vLink1">
+<strong> HTML </strong> Valid! </a> &nbsp; 
+<a id="vLink2">
+<strong> CSS </strong> Valid! </a>
+</footer>
+
+</body>
+</html>
